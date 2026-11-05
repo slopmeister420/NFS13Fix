@@ -3,6 +3,7 @@
 // DirtySDK already retries such a request on a fresh connection when it fails while waiting for
 // the reply; the same retry is now made when it fails while sending.
 
+#include "gamemodule.h"
 #include "httpretry.h"
 #include "log.h"
 
@@ -25,7 +26,7 @@ const char kRetrySig[] = "53 33 DB 38 9E A3 0A 00 00 75 ?? 8B 46 18 83 F8 01 74 
 bool TryInstall()
 {
     lm_module_t mod;
-    if (!LM_FindModule("NFS13.exe", &mod))
+    if (!FindGameModule(&mod))
         return false;
     const lm_address_t send = LM_SigScan(kSendSig, mod.base, mod.size);
     const lm_address_t retry = LM_SigScan(kRetrySig, mod.base, mod.size);

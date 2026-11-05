@@ -6,6 +6,7 @@
 // player's own car loads its _HI bundle and every other racer's its _LO one, so that is the file
 // required.
 
+#include "gamemodule.h"
 #include "standin.h"
 #include "log.h"
 
@@ -190,7 +191,7 @@ bool InstallLoad(const lm_module_t& mod)
 bool TryInstall()
 {
     lm_module_t mod;
-    if (!LM_FindModule("NFS13.exe", &mod))
+    if (!FindGameModule(&mod))
         return false;
     const lm_address_t set = LM_SigScan(kSetSig, mod.base, mod.size);
     const lm_address_t change = LM_SigScan(kChangeSig, mod.base, mod.size);

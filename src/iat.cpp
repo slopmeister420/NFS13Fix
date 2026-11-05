@@ -1,3 +1,4 @@
+#include "gamemodule.h"
 #include "iat.h"
 
 #include <windows.h>
@@ -36,7 +37,7 @@ bool GameModule(Module& m)
     const char* name = strrchr(exe, '\\');
 
     lm_module_t mod{};
-    if (!LM_FindModule(name ? name + 1 : exe, &mod))
+    if (!FindGameModule(&mod))
         return false;
     m.base = static_cast<uintptr_t>(mod.base);
     m.end = static_cast<uintptr_t>(mod.end);
