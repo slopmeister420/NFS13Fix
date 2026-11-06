@@ -1276,7 +1276,7 @@ DWORD WINAPI Installer(LPVOID)
 
 } // namespace
 
-void Init(HMODULE self, int backend, int quality, float sharpness, bool log)
+void Init(HMODULE self, int backend, int quality, float sharpness, int dlssPreset, bool log)
 {
     wchar_t path[MAX_PATH];
     GetModuleFileNameW(self, path, MAX_PATH);
@@ -1297,6 +1297,7 @@ void Init(HMODULE self, int backend, int quality, float sharpness, bool log)
     g_cfg.backend = backend == 2 ? upscale::Backend::FSR : upscale::Backend::DLSS;
     g_cfg.quality = static_cast<uint32_t>(quality);
     g_cfg.sharpness = sharpness;
+    g_cfg.dlssPreset = static_cast<uint32_t>(dlssPreset);
     g_cfg.jitterSignX = 1.0f;
     g_cfg.jitterSignY = 1.0f; // the helper turns y around for dlss
     g_cfg.log = log;

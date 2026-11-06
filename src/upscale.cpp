@@ -138,6 +138,7 @@ bool Recreate(uint32_t displayW, uint32_t displayH, DXGI_FORMAT format, DXGI_FOR
     r.generation = ++g_generation;
     r.backend = static_cast<uint32_t>(g_cfg.backend);
     r.quality = g_cfg.quality;
+    r.dlssPreset = g_cfg.dlssPreset;
     r.hdr = g_cfg.hdr;
     r.renderWidth = rw;
     r.renderHeight = rh;

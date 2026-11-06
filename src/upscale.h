@@ -12,6 +12,7 @@ struct Config {
     Backend backend = Backend::DLSS;
     uint32_t quality = 1;      // 0 dlaa/native, 1 quality, 2 balanced, 3 performance, 4 ultra performance
     float sharpness = 0.0f;    // fsr only
+    uint32_t dlssPreset = 0;   // ngx render preset hint, 0 = default
     bool hdr = false;          // colour is linear hdr rather than display-referred
     bool depthInverted = false;
     const wchar_t* helperDir = nullptr; // folder holding NFS13Upscaler.exe and the sdk dlls

@@ -6,7 +6,7 @@
 namespace upscale_ipc {
 
 constexpr uint32_t kMagic = 0x55333146; // "F13U"
-constexpr uint32_t kVersion = 2;
+constexpr uint32_t kVersion = 3;
 constexpr uint32_t kSlots = 8;
 
 enum Backend : uint32_t { kNone = 0, kDLSS = 1, kFSR = 2 };
@@ -29,6 +29,7 @@ struct Resources {
     uint32_t displayHeight;
     uint32_t colorFormat;   // DXGI_FORMAT of colour and output
     uint32_t depthInverted;
+    uint32_t dlssPreset;    // ngx render preset hint, 0 = default
     // NT handles already duplicated into the helper process
     uint64_t color, depth, motion, output, fence;
     uint64_t reactive;      // r8: particle coverage, for fsr

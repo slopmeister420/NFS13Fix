@@ -6,6 +6,6 @@
 // fsr native aa), 1 quality, 2 balanced, 3 performance, 4 ultra performance.
 namespace upscaling {
 
-void Init(HMODULE self, int backend, int quality, float sharpness, bool log);
+void Init(HMODULE self, int backend, int quality, float sharpness, int dlssPreset, bool log);
 
 } // namespace upscaling

@@ -157,6 +157,11 @@ struct Dlss : Upscaler {
         c.Feature.InTargetWidth = r.displayWidth;
         c.Feature.InTargetHeight = r.displayHeight;
         c.Feature.InPerfQualityValue = DlssQuality(r.quality);
+        // the hint is per quality mode; set them all so the choice holds whichever mode is picked
+        for (const char* p : {NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_DLAA, NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_Quality,
+                              NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_Balanced, NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_Performance,
+                              NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_UltraPerformance, NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_UltraQuality})
+            NVSDK_NGX_Parameter_SetUI(params, p, r.dlssPreset);
         c.InFeatureCreateFlags = NVSDK_NGX_DLSS_Feature_Flags_MVLowRes |
                                  (r.hdr ? NVSDK_NGX_DLSS_Feature_Flags_IsHDR | NVSDK_NGX_DLSS_Feature_Flags_AutoExposure : 0) |
                                  (r.depthInverted ? NVSDK_NGX_DLSS_Feature_Flags_DepthInverted : 0);
@@ -165,7 +170,8 @@ struct Dlss : Upscaler {
             Fail("dlss: create failed %08x", res);
             return false;
         }
-        Log("dlss: %ux%u -> %ux%u quality %u", r.renderWidth, r.renderHeight, r.displayWidth, r.displayHeight, r.quality);
+        Log("dlss: %ux%u -> %ux%u quality %u preset %u", r.renderWidth, r.renderHeight, r.displayWidth, r.displayHeight, r.quality,
+            r.dlssPreset);
         return true;
     }
 

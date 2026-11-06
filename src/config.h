@@ -14,6 +14,7 @@ struct Settings {
     int upscaler = 1;       // 0 off, 1 dlss, 2 fsr
     int upscaleQuality = 0; // 0 native aa, 1 quality, 2 balanced, 3 performance, 4 ultra performance
     int sharpness = 0;      // fsr sharpening, percent
+    int dlssPreset = 0;     // ngx render preset hint, 0 = the dlss default
     bool log = false;       // NFS13Fix.log and NFS13Upscaler.log
 };
 

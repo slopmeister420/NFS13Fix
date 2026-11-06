@@ -1,5 +1,6 @@
 #include "config.h"
 
+#include <cctype>
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -34,6 +35,8 @@ const char kDefaults[] =
     "; upscaler settings\r\n"
     "Upscaler=1\r\n"
     "UpscaleQuality=0\r\n"
+    "; dlss model: 0 = default, or a preset letter (J, K, L, M)\r\n"
+    "DLSSPreset=0\r\n"
     "\r\n"
     "; write NFS13Fix.log\r\n"
     "Log=0\r\n";
@@ -101,6 +104,11 @@ const Settings& Load(HMODULE self)
     g_settings.upscaler = get("Upscaler", 1);
     g_settings.upscaleQuality = get("UpscaleQuality", 0);
     g_settings.sharpness = get("Sharpness", 0);
+    // ngx numbers the presets by letter: J = 10 ... M = 13
+    char preset[16];
+    GetPrivateProfileStringA("Fix", "DLSSPreset", "0", preset, sizeof(preset), ini);
+    const char letter = static_cast<char>(toupper(static_cast<unsigned char>(preset[0])));
+    g_settings.dlssPreset = letter >= 'J' && letter <= 'M' && !preset[1] ? letter - 'A' + 1 : 0;
     g_settings.log = get("Log", 0) != 0;
     return g_settings;
 }
