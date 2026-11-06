@@ -165,6 +165,7 @@ int main(int argc, char** argv)
     cfg.helperDir = helperDir.c_str();
     cfg.jitterSignX = signX;
     cfg.jitterSignY = signY;
+    cfg.dlssPreset = argc > 7 ? atoi(argv[7]) : 0;
     if (!upscale::Init(dev.Get(), cfg)) {
         printf("init: %s\n", upscale::Status());
         return 1;
@@ -239,6 +240,8 @@ int main(int argc, char** argv)
         const float tx = i ? 2.0f * speedX / viewW : 0, ty = i ? -2.0f * speedY / viewH : 0;
         const float m[16] = {1, 0, 0, tx, 0, 1, 0, ty, 0, 0, 1, 0, 0, 0, 0, 1};
         memcpy(f.reproject, m, sizeof(m));
+        for (auto& o : f.objects) // no moving objects: every class follows the camera
+            memcpy(o, m, sizeof(m));
         f.jitterX = jx;
         f.jitterY = jy;
         f.reset = i == 0;
