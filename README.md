@@ -11,6 +11,7 @@ and a car the game does not have (such as another player's add-on car) loads a s
 
 * Borderless window (a lower resolution sits centred on the desktop)
 * Unlocked frame rate
+* No black side bars in photo mode and the crash camera on ultrawide
 * SDL controller input
 * DLSS and FSR
 * Mod loader

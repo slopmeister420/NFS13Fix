@@ -1,5 +1,6 @@
 #include <windows.h>
 
+#include "blackbars.h"
 #include "borderless.h"
 #include "config.h"
 #include "framerate.h"
@@ -29,6 +30,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID)
             input::Init();
         framerate::Init(cfg.frameRate);
         volume::Init();
+        blackbars::Init();
         httpretry::Init();
         if (cfg.soloMP)
             speedlist::Init();
