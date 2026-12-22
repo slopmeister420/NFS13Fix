@@ -5,7 +5,8 @@
 // frame (3 at 60) with it, so slow frames still keep real time. Traffic only updated at the
 // stock step sizes, so its 10 Hz timer is rewritten to work at any rate, and the engine sound
 // synth froze its pitch when updated this often, so its glide is fixed too. Volume emitters
-// (rain) spawned per frame, so they now spawn per second.
+// (rain) spawned per frame, so they now spawn per second. The photo mode camera moved a fixed
+// amount per tick, so its speeds are scaled to the rate.
 
 #include "framerate.h"
 #include "log.h"
@@ -264,6 +265,35 @@ void PatchVolumeEmitter(const std::vector<std::pair<uint8_t*, uint8_t*>>& ranges
     LOGF("[fps] volume emitters spawn per second, not per frame");
 }
 
+// photo mode moves, turns, rolls and zooms a fixed amount per tick. scale each amount by
+// 60 / rate by pointing its mulss at a scaled copy.
+void PatchPhotoCamera(const std::vector<std::pair<uint8_t*, uint8_t*>>& ranges)
+{
+    // first stick read of the update: movss xmm0,[ebx+0x3a8]; subss xmm0,[ebx+0x39c]
+    static const Pattern kSticks = Parse("F3 0F 10 83 A8 03 00 00 F3 0F 5C 83 9C 03 00 00");
+    // pitch, yaw, strafe, raise, forward, roll, zoom: mulss xmm0,[speed]
+    static const int kAt[] = {0x5B, 0xCA, 0x139, 0x1A5, 0x21A, 0x28F, 0x301};
+    static const float kStock[] = {0.01f, 0.01f, 0.02f, 0.1f, 0.05f, 0.1f, 0.5f};
+    static float scaled[7];
+
+    const auto sticks = FindAll(ranges, kSticks);
+    bool ok = sticks.size() == 1;
+    for (int i = 0; ok && i < 7; ++i) {
+        const uint8_t* p = sticks[0] + kAt[i];
+        ok = memcmp(p, "\xF3\x0F\x59\x05", 4) == 0 && **reinterpret_cast<float* const*>(p + 4) == kStock[i];
+    }
+    if (!ok) {
+        LOGF("[fps] photo mode camera not found (%zu) - its speed stays per tick", sticks.size());
+        return;
+    }
+    for (int i = 0; i < 7; ++i) {
+        scaled[i] = kStock[i] * 60.0f / g_rate;
+        const float* to = &scaled[i];
+        Write(sticks[0] + kAt[i] + 4, &to, 4);
+    }
+    LOGF("[fps] photo mode camera moves per second, not per tick");
+}
+
 // false while the code is still encrypted; true once patched or found unpatchable
 bool TryPatch()
 {
@@ -377,6 +407,7 @@ bool TryPatch()
 
     PatchExhaust(ranges);
     PatchVolumeEmitter(ranges);
+    PatchPhotoCamera(ranges);
     LOGF("[fps] simulation and frame cap at %d Hz (was 60), up to %d ticks per frame, %d KB "
          "sound command buffer",
          g_rate, cap, cmdBytes / 1024);

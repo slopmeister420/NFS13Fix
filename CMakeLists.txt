@@ -32,6 +32,7 @@ set(SDL_VULKAN OFF CACHE BOOL "" FORCE)
 add_subdirectory(external/SDL EXCLUDE_FROM_ALL)
 
 add_library(nfs13fix SHARED
+    src/blackbars.cpp
     src/borderless.cpp
     src/config.cpp
     src/dllmain.cpp
